@@ -23,14 +23,20 @@ String? validateStudentId(String? value) {
   return null;
 }
 
-// TODO(Step 2) · AC4: empty → 'Required' · does not match
-// RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$') → 'Invalid email'
+final _email = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
+
 String? validateEmail(String? value) {
-  return null; // placeholder
+  final text = value?.trim() ?? '';
+  if (text.isEmpty) return 'Required';
+  if (!_email.hasMatch(text)) return 'Invalid email';
+  return null;
 }
 
-// TODO(Step 2) · AC5: empty → 'Required' · int.tryParse(text) is null →
-// 'Numbers only' · outside 1–8 → 'Must be 1–8'
 String? validateYear(String? value) {
-  return null; // placeholder
+  final text = value?.trim() ?? '';
+  if (text.isEmpty) return 'Required';
+  final year = int.tryParse(text);
+  if (year == null) return 'Numbers only';
+  if (year < 1 || year > 8) return 'Must be 1–8';
+  return null;
 }
